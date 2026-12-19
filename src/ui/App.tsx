@@ -8,6 +8,7 @@ import { revokeTokens, type Tokens } from '@mosaic-home/ha-client';
 import { forgetAccount, loadAccount, saveAccount, type Account } from '../state/account.ts';
 import { Home } from '../state/home.ts';
 import { useObservable } from '../state/observable.ts';
+import { loadLauncher } from '../state/launcher.ts';
 import { DEFAULT_THEME } from '../state/themes.ts';
 import { Editor, type Draft } from './Editor.tsx';
 import { Gallery, sampleConfig } from './Gallery.tsx';
@@ -35,7 +36,10 @@ export function App() {
   const pendingOpen = useRef<number | null>(null);
 
   const reloadPlaced = useCallback(() => {
-    void homeWidgets.list().then(setPlaced);
+    void homeWidgets.list().then((list) => {
+      setPlaced(list);
+      void loadLauncher(list);
+    });
   }, []);
 
   // Start: the saved account, why the app was opened, what the phone supports.
@@ -90,7 +94,13 @@ export function App() {
     const typeId = widget.config?.type ?? widget.type ?? 'entity';
     setScreen({
       kind: 'edit',
-      draft: { mode: 'placed', widgetId: widget.widgetId, config: widget.config ?? newConfig(typeId), theme: widget.theme ?? DEFAULT_THEME },
+      draft: {
+        mode: 'placed',
+        widgetId: widget.widgetId,
+        config: widget.config ?? newConfig(typeId),
+        theme: widget.theme ?? DEFAULT_THEME,
+        ...(widget.width > 0 && widget.height > 0 ? { dp: { width: widget.width, height: widget.height } } : {}),
+      },
     });
   };
 

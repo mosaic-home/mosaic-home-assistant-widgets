@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { widgetType, type EntityState } from '@mosaic-home/ha-widgets';
-import { DEFAULT_THEME, lookOf, previewStyle, widgetTheme } from '../src/state/themes.ts';
+import { gridDp, widgetType, type EntityState } from '@mosaic-home/ha-widgets';
+import type { PlacedWidget } from '@mosaic-home/capacitor-ha-widgets';
+import { CORNERS, DEFAULT_THEME, cornerRadius, lookOf, previewStyle, widgetTheme } from '../src/state/themes.ts';
+import { gridFromPlaced } from '../src/state/launcher.ts';
 import { lengthUnit, unitsOf } from '../src/state/home.ts';
 import { entityChoices } from '../src/ui/EntityPicker.tsx';
 import { sampleConfig } from '../src/ui/Gallery.tsx';
@@ -45,6 +47,47 @@ describe('widget themes', () => {
   it('falls back to following the phone for a theme it does not know', () => {
     expect(lookOf({ ...DEFAULT_THEME, themeId: 'retro:lime' })).toEqual({ look: 'system', accent: 'lime' });
     expect(lookOf(null)).toEqual({ look: 'system', accent: 'default' });
+  });
+});
+
+describe('corners and sizes like the phone’s', () => {
+  const tablet = { cornerRadius: 17, innerRadius: 9 };
+
+  it('follows the launcher’s corners by default, and keeps the fixed ones', () => {
+    expect(DEFAULT_THEME.corners).toBe('system');
+    expect(cornerRadius('system', tablet)).toBe(17);
+    expect(cornerRadius('medium', tablet)).toBe(20);
+    expect(CORNERS.map((c) => c.value)).toEqual(['system', 'sharp', 'small', 'medium', 'round']);
+    const style = previewStyle(widgetTheme('system', 'default', 'system', 1), false, tablet);
+    expect(style['--mh-radius-xl']).toBe('17px');
+    expect(style['--mhw-badge-radius']).toBe('9px');
+    expect(previewStyle(widgetTheme('system', 'default', 'round', 1), false, tablet)['--mhw-badge-radius']).toBe('50%');
+  });
+
+  it('draws "Match phone" in the phone’s palette, keeping the status colours and the other looks’ own', () => {
+    const phone = { ...tablet, palette: { light: { surface: '#f6fbf3', accent: '#3a6a1f', danger: '#000000' }, dark: { surface: '#1a1c19', accent: '#a0d57f' } } };
+    const match = widgetTheme('system', 'default', 'system', 1);
+    expect(match.dynamic).toBe(true);
+    expect(DEFAULT_THEME.dynamic).toBe(true);
+    const light = previewStyle(match, false, phone);
+    expect(light['--mh-surface']).toBe('#f6fbf3');
+    expect(light['--mh-accent']).toBe('#3a6a1f');
+    expect(light['--mh-danger']).toBe(match.light.danger);
+    expect(previewStyle(match, true, phone)['--mh-accent']).toBe('#a0d57f');
+    // Without the phone's palette (Android 11 and older, or the web) it stays Daylight and Midnight.
+    expect(previewStyle(match, false, tablet)['--mh-accent']).toBe(match.light.accent);
+    const midnight = widgetTheme('midnight', 'default', 'system', 1);
+    expect(midnight.dynamic).toBeUndefined();
+    expect(previewStyle(midnight, true, phone)['--mh-accent']).toBe(midnight.dark.accent);
+  });
+
+  it('works out the launcher’s grid from placed widgets, at their types’ usual sizes', () => {
+    const placed = (type: string, width: number, height: number): PlacedWidget => ({ widgetId: 1, type, config: null, theme: null, view: null, updatedAt: 0, width, height });
+    // Switch is 1×1, light 2×1, thermostat 2×2, weather 4×2 by default.
+    const grid = gridFromPlaced([placed('switch', 82, 160), placed('light', 181, 160), placed('thermostat', 181, 336), placed('weather', 378, 336)]);
+    expect(gridDp({ width: 2, height: 2 }, grid)).toEqual({ width: 181, height: 336 });
+    expect(gridFromPlaced([])).toBeNull();
+    expect(gridFromPlaced([placed('switch', 0, 0)])).toBeNull();
   });
 });
 

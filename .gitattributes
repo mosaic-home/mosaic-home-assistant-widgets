@@ -4,3 +4,4 @@
 *.webp binary
 *.jar binary
 *.bat text eol=crlf
+src/commit.ts export-subst

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Button, List, ListItem, PageHeader, Select } from '@mosaic-home/design-system/react';
 import { homeWidgets } from '@mosaic-home/capacitor-ha-widgets';
+import { APP_COMMIT } from '../commit.ts';
 import { APP_VERSION, PRIVACY_URL, SOURCE_URL } from '../config.ts';
 import type { Home } from '../state/home.ts';
 import { useObservable } from '../state/observable.ts';
@@ -72,7 +73,7 @@ export function Settings({ home, onBack, onSignOut }: { home: Home; onBack: () =
         <List>
           <ListItem icon="info" title="Privacy policy" subtitle="What the app stores and sends" chevron onClick={() => window.open(PRIVACY_URL, '_blank')} />
           <ListItem icon="share" title="Source code" subtitle="Open source, Apache-2.0" chevron onClick={() => window.open(SOURCE_URL, '_blank')} />
-          <ListItem icon="star" title="Version" subtitle={APP_VERSION} />
+          <ListItem icon="star" title="Version" subtitle={`${APP_VERSION} · ${APP_COMMIT}`} />
         </List>
       </section>
 

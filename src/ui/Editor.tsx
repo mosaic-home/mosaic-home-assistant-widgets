@@ -31,6 +31,8 @@ export interface Draft {
   widgetId?: number;
   config: WidgetConfig;
   theme: WidgetTheme;
+  /** A placed widget's size in dp, as its launcher reports it. */
+  dp?: { width: number; height: number };
 }
 
 /** Sizes to preview, from the type's smallest up to its usual size and a large one. */
@@ -48,6 +50,8 @@ function previewSizes(min: CellSize, usual: CellSize): CellSize[] {
 }
 
 const sizeLabel = (s: CellSize) => `${s.width}×${s.height}`;
+/** The preview-size choice that shows a placed widget at its own size. */
+const AS_PLACED = 'placed';
 
 /** Sets up one widget: what it shows, its name and options, its look; with a live preview. */
 export function Editor({
@@ -75,6 +79,8 @@ export function Editor({
   const theme = useMemo(() => widgetTheme(look, accent, corners, opacity), [look, accent, corners, opacity]);
   const sizes = type ? previewSizes(type.minSize, type.size) : [{ width: 2, height: 2 }];
   const [size, setSize] = useState<CellSize>(type?.size ?? { width: 2, height: 2 });
+  // A placed widget previews at its real size until another size is picked.
+  const [asPlaced, setAsPlaced] = useState(Boolean(draft.dp));
   const [picking, setPicking] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -125,14 +131,19 @@ export function Editor({
       <PageHeader level={2} title={type.name} subtitle={type.description} back={{ label: draft.mode === 'configure' ? 'Cancel' : 'Back', onClick: onBack }} />
 
       <section className="editor-preview">
-        <Preview home={home} config={config} theme={theme} size={size} interactive />
-        {sizes.length > 1 ? (
-          <SegmentedControl
+        <Preview home={home} config={config} theme={theme} size={size} dp={asPlaced ? draft.dp : undefined} interactive />
+        {sizes.length > 1 || draft.dp ? (
+          <ChipGroup
             label="Preview size"
-            size="small"
-            options={sizes.map((s) => ({ value: sizeLabel(s), label: sizeLabel(s) }))}
-            value={sizeLabel(size)}
-            onChange={(value) => setSize(sizes.find((s) => sizeLabel(s) === value) ?? size)}
+            selection="single"
+            chips={[...(draft.dp ? [{ value: AS_PLACED, label: 'As placed' }] : []), ...sizes.map((s) => ({ value: sizeLabel(s), label: sizeLabel(s) }))]}
+            values={[asPlaced ? AS_PLACED : sizeLabel(size)]}
+            onChange={(values) => {
+              const value = values[0];
+              if (value === undefined) return;
+              setAsPlaced(value === AS_PLACED);
+              setSize(sizes.find((s) => sizeLabel(s) === value) ?? size);
+            }}
           />
         ) : null}
         <p className="hint">Buttons in the preview work. On the home screen, resize the widget to any of these sizes.</p>
@@ -196,14 +207,23 @@ export function Editor({
       <section className="editor-fields">
         <h2 className="section-title">Look</h2>
         <Select label="Colours" options={LOOKS.map((l) => ({ value: l.id, label: l.label }))} value={look} onChange={(e) => setLook(e.target.value as LookId)} />
+        {/* "Match phone" takes its accent from the phone's palette. */}
+        {look === 'system' ? null : (
+          <ChipGroup
+            label="Accent"
+            selection="single"
+            chips={ACCENTS.map((a) => ({ value: a, label: a === 'default' ? 'Theme' : a[0]!.toUpperCase() + a.slice(1) }))}
+            values={[accent]}
+            onChange={(values) => setAccent((values[0] as typeof accent | undefined) ?? 'default')}
+          />
+        )}
         <ChipGroup
-          label="Accent"
+          label="Corners"
           selection="single"
-          chips={ACCENTS.map((a) => ({ value: a, label: a === 'default' ? 'Theme' : a[0]!.toUpperCase() + a.slice(1) }))}
-          values={[accent]}
-          onChange={(values) => setAccent((values[0] as typeof accent | undefined) ?? 'default')}
+          chips={CORNERS.map((c) => ({ value: c.value, label: c.label }))}
+          values={[corners]}
+          onChange={(values) => setCorners((values[0] as WidgetTheme['corners'] | undefined) ?? corners)}
         />
-        <SegmentedControl label="Corners" options={CORNERS} value={corners} onChange={(value) => setCorners(value as WidgetTheme['corners'])} fullWidth />
         <Slider
           label="Background"
           min={0}
