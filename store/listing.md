@@ -34,6 +34,8 @@ SEE IT BEFORE YOU PLACE IT
 
 ALWAYS UP TO DATE
 • Widgets update in the background every 15 or 30 minutes, every hour or every 3 hours, or only when you tap them
+• While the app is open, widgets follow your home as it changes
+• Optional: live while the screen is on, for wall tablets and dashboards
 • Tapping a control acts at once and updates the widget
 • Works at home and away (your remote address or Nabu Casa), and finds Home Assistant on your network by itself
 

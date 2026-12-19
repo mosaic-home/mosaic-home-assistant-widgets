@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Button, List, ListItem, PageHeader, Select } from '@mosaic-home/design-system/react';
-import { homeWidgets } from '@mosaic-home/capacitor-ha-widgets';
+import { Button, List, ListItem, PageHeader, Select, Switch } from '@mosaic-home/design-system/react';
+import { homeWidgets, type LiveState } from '@mosaic-home/capacitor-ha-widgets';
 import { APP_COMMIT } from '../commit.ts';
 import { APP_VERSION, PRIVACY_URL, SOURCE_URL } from '../config.ts';
 import type { Home } from '../state/home.ts';
@@ -18,10 +18,17 @@ export function Settings({ home, onBack, onSignOut }: { home: Home; onBack: () =
   const { config, connection, route } = useObservable(home.state);
   const [interval, setIntervalValue] = useState<string | null>(null);
   const [refreshing, setRefreshing] = useState(false);
+  const [live, setLive] = useState<LiveState | null>(null);
 
   useEffect(() => {
     void homeWidgets.getInterval().then((minutes) => setIntervalValue(String(minutes)));
+    void homeWidgets.getLive().then(setLive);
   }, []);
+
+  const changeLive = async (on: boolean) => {
+    setLive((s) => (s ? { ...s, on } : s));
+    setLive(await homeWidgets.setLive(on));
+  };
 
   const changeInterval = (value: string) => {
     setIntervalValue(value);
@@ -57,10 +64,23 @@ export function Settings({ home, onBack, onSignOut }: { home: Home; onBack: () =
         {interval !== null ? (
           <Select
             label="Update in the background"
-            helper="More often keeps them fresher and uses a little more battery. Widgets always update when you tap them."
+            helper="More often keeps them fresher and uses a little more battery. Widgets also update when you tap them and while the app is open."
             options={INTERVALS}
             value={interval}
             onChange={(e) => changeInterval(e.target.value)}
+          />
+        ) : null}
+        {live && homeWidgets.available ? (
+          <Switch
+            row
+            label="Live while the screen is on"
+            description={
+              live.on && !live.notifications
+                ? 'Notifications are off, so it shows only under running apps.'
+                : 'Changes show within seconds. Silent notification, more battery.'
+            }
+            checked={live.on}
+            onChange={(e) => void changeLive(e.target.checked)}
           />
         ) : null}
         <Button icon="refresh" loading={refreshing} onClick={() => void refresh()}>

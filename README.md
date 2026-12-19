@@ -32,7 +32,7 @@ and their looks from the [Mosaic Home design system](https://github.com/mosaic-h
 | Gallery | Every widget type, previewed with entities from your home; the widgets already on your home screen |
 | Editor | Pick entities (with their areas), a name and the type's options; colours from the design system's themes or matching the phone, an accent, corners and background opacity |
 | Placing | Add straight to the home screen where the launcher allows it, or from the launcher's widget list |
-| Updates | In the background every 15 or 30 minutes, every hour or every 3 hours, or only when tapped; always on tap |
+| Updates | In the background every 15 minutes (or 30, 60, 180, or only when tapped); at once while the app is open; a burst after each tap; timers count down on the widget; optional "Live while the screen is on" (a foreground service with one WebSocket, off by default) |
 | Sign-in | Finds Home Assistant on your network, Home Assistant's own login page, or a long-lived access token |
 
 ## Repository

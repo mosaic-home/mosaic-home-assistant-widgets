@@ -10,7 +10,7 @@
 <main>
   <div class="logo" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
   <h1>Privacy</h1>
-  <p>Last updated 14 December 2026.</p>
+  <p>Last updated 19 December 2026.</p>
 
   <h2>The short version</h2>
   <p><strong>We collect nothing.</strong> Mosaic Widgets has no servers, no analytics, no advertising and no crash
@@ -39,9 +39,15 @@
   <h2>What the app and widgets send to your Home Assistant</h2>
   <ul>
     <li><strong>In the app.</strong> While the app is open, it follows your entities' states live and reads your
-      areas, so the previews show your own home. Buttons in a preview work like the widget's.</li>
+      areas, so the previews show your own home, and widgets on the home screen showing a changed entity update at
+      once. Buttons in a preview work like the widget's.</li>
+    <li><strong>Live while the screen is on</strong> (off unless you turn it on in Settings). While the screen is on,
+      the widgets keep one connection to your Home Assistant open and are told when the entities they show change, so
+      they update within seconds. A silent notification shows while it is on. The connection closes when the screen
+      goes off.</li>
     <li><strong>Updates.</strong> Widgets update in the background on the schedule you pick (every 15 minutes up to
-      every 3 hours, or only when you tap them). Each update asks your Home Assistant, straight from the phone, for
+      every 3 hours, or only when you tap them), once more when a timer on a widget ends, and a few times in the
+      seconds after you tap one. Each update asks your Home Assistant, straight from the phone, for
       what the widgets show: entity states, history for graphs, weather forecasts, calendar events and to-do
       items.</li>
     <li><strong>Taps.</strong> Tapping a control (turn on a light, start a vacuum, tick off a to-do item) asks your

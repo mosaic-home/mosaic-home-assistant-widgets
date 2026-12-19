@@ -46,10 +46,12 @@ export function App() {
   useEffect(() => {
     let current: Home | null = null;
     void (async () => {
-      const [request, openId, supported] = await Promise.all([homeWidgets.takeConfigureRequest(), homeWidgets.takeOpenRequest(), homeWidgets.isSupported()]);
+      const [request, open, supported] = await Promise.all([homeWidgets.takeConfigureRequest(), homeWidgets.takeOpenTarget(), homeWidgets.isSupported()]);
       setConfigure(request);
       setSupport(supported);
-      pendingOpen.current = openId;
+      pendingOpen.current = open && 'widgetId' in open ? open.widgetId : null;
+      // Live mode's notification: straight to the setting that turns it off.
+      if (open && 'target' in open) setScreen({ kind: 'settings' });
       const account = loadAccount();
       const tokens = account ? await loadTokens(account.id) : null;
       if (account && tokens) {
@@ -71,6 +73,7 @@ export function App() {
       pendingOpen.current = widgetId;
       reloadPlaced();
     }).then((stop) => stops.push(stop));
+    void homeWidgets.onOpenLive(() => setScreen({ kind: 'settings' })).then((stop) => stops.push(stop));
     const resume = CapacitorApp.addListener('resume', () => {
       home?.onResume();
       reloadPlaced();

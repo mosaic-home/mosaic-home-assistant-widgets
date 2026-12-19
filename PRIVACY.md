@@ -1,6 +1,6 @@
 # Privacy policy: Mosaic Widgets
 
-Last updated 14 December 2026.
+Last updated 19 December 2026.
 
 Mosaic Widgets is an open-source Android app that puts widgets for your own Home Assistant on your home screen.
 
@@ -33,9 +33,14 @@ The app's data is not included in Android's backups, and nothing is stored in yo
 ## What the app and widgets send to your Home Assistant
 
 - **In the app.** While the app is open, it follows your entities' states live and reads your areas, so the
-  previews show your own home. Buttons in a preview work like the widget's.
+  previews show your own home, and widgets on the home screen showing a changed entity update at once. Buttons in a
+  preview work like the widget's.
+- **Live while the screen is on** (off unless you turn it on in Settings). While the screen is on, the widgets keep
+  one connection to your Home Assistant open and are told when the entities they show change, so they update within
+  seconds. A silent notification shows while it is on. The connection closes when the screen goes off.
 - **Updates.** Widgets update in the background on the schedule you pick (every 15 minutes up to every 3 hours, or
-  only when you tap them). Each update asks your Home Assistant, straight from the phone, for what the widgets show:
+  only when you tap them), once more when a timer on a widget ends, and a few times in the seconds after you tap
+  one. Each update asks your Home Assistant, straight from the phone, for what the widgets show:
   entity states, history for graphs, weather forecasts, calendar events and to-do items.
 - **Taps.** Tapping a control (turn on a light, start a vacuum, tick off a to-do item) asks your Home Assistant to do
   it, as the Home Assistant user you signed in as.

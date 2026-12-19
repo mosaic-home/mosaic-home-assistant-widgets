@@ -35,7 +35,10 @@ preview them and place them.
 - **Editor** (`ui/Editor.tsx`): entities (picked by name or area), name, the type's options, and the look: a
   design-system theme or "Match phone", accent, corners and background opacity. A live preview at a size the person
   picks. Saving places a new widget, updates a placed one, or finishes the launcher's set-up.
-- **Settings** (`ui/Settings.tsx`): which Home Assistant and how it is reached, the background update interval
+- **Settings** (`ui/Settings.tsx`): which Home Assistant and how it is reached, "Live while the screen is on"
+  (the kit's foreground service, off by default; turning it on asks for the notification permission on Android
+  13+; its notification opens this page; Play declaration in `docs/play-foreground-service.md`), the background
+  update interval
   (15 minutes to 3 hours, or only on tap), "Update all widgets now", links, and sign-out.
 
 ## Live states
@@ -44,7 +47,9 @@ preview them and place them.
 with `storeTokens` so the widgets read the same ones). Addresses are probed with `resolveReachableUrl`; a rejected
 login on a shared local address means "not this server", not "signed out". Once connected it reads the config and
 cloud status (for the remote address), subscribes to every entity with `subscribe_entities` (Home Assistant's
-compressed state stream) and reads the area registry for the entity picker.
+compressed state stream) and reads the area registry for the entity picker. The ids each event names go to the
+home-screen widgets (`state/widgetSync.ts`: gathered for 250 ms, then `homeWidgets.statesChanged`), which redraw the
+ones showing them; the first event names every entity, so opening the app brings all widgets up to date.
 
 `dataFor` answers a widget's needs from the live states, with history and service responses (forecasts, calendar
 events, to-do items) fetched over the WebSocket and cached for a minute. `run` performs a preview's action: a

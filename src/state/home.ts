@@ -20,6 +20,7 @@ import { needsFor, type Action, type EntityState, type TemplateResult, type Widg
 import { OAUTH_CLIENT } from '../config.ts';
 import { saveAccount, type Account, type InstanceUrls } from './account.ts';
 import { Observable } from './observable.ts';
+import { ChangeBatcher, changedEntityIds } from './widgetSync.ts';
 
 export interface HomeState {
   connection: ConnectionState;
@@ -69,6 +70,8 @@ export class Home {
   private unsubscribeStates: (() => Promise<void>) | null = null;
   private readonly cache = new Map<string, { at: number; value: unknown }>();
   private readonly stops: (() => void)[] = [];
+  /** Entity changes the app sees, passed on to the home-screen widgets while it is open. */
+  private readonly widgetChanges = new ChangeBatcher((ids) => homeWidgets.statesChanged(ids));
 
   constructor(account: Account, tokens: Tokens) {
     this.account = account;
@@ -98,6 +101,7 @@ export class Home {
 
   stop(): void {
     for (const stop of this.stops) stop();
+    this.widgetChanges.stop();
     void this.unsubscribeStates?.().catch(() => undefined);
     this.connection.stop();
   }
@@ -176,6 +180,8 @@ export class Home {
         c?: Record<string, { '+'?: Compressed; '-'?: { a?: string[] } }>;
         r?: string[];
       }>({ type: 'subscribe_entities' }, (event) => {
+        // Home-screen widgets showing these entities redraw (the first event, every entity, brings them all up to date).
+        this.widgetChanges.add(changedEntityIds(event));
         for (const [id, full] of Object.entries(event.a ?? {})) {
           states.set(id, { entity_id: id, state: full.s ?? 'unknown', attributes: full.a ?? {}, last_changed: iso(full.lc), last_updated: iso(full.lu ?? full.lc) });
         }
