@@ -1,0 +1,5 @@
+First release: home-screen widgets for your own Home Assistant.
+• 26 kinds of widget: lights, thermostats, sensors, graphs, weather, media, cameras, to-do lists, calendars and more
+• Every widget previewed with your own entities before you place it
+• Colours from the Mosaic Home themes, or matching your phone
+• Background updates on a schedule you choose, and controls that act at once

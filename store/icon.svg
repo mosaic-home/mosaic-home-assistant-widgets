@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 20 68 68" width="512" height="512">
+  <!-- The launcher icon (res/drawable/ic_launcher_foreground.xml) on its background, full bleed for the store. -->
+  <rect width="108" height="108" fill="#0F1013"/>
+  <path fill="#6B93FF" d="M39,34h30a5,5 0 0 1 5,5v8a5,5 0 0 1 -5,5h-30a5,5 0 0 1 -5,-5v-8a5,5 0 0 1 5,-5z"/>
+  <path fill="#2EC4A6" d="M65,38a5,5 0 1 1 0,10a5,5 0 1 1 0,-10z"/>
+  <path fill="#FFB547" d="M39,56h8a5,5 0 0 1 5,5v8a5,5 0 0 1 -5,5h-8a5,5 0 0 1 -5,-5v-8a5,5 0 0 1 5,-5z"/>
+  <path fill="#FF7A6B" d="M65,56a9,9 0 1 1 0,18a9,9 0 1 1 0,-18z"/>
+</svg>

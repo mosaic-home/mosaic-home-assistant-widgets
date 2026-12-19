@@ -1,0 +1,19 @@
+:root{--bg:#0f1013;--surface:#1c1d22;--text:#eceef2;--muted:#9a9ea8;--accent:#8aa9ff;color-scheme:dark}
+@media (prefers-color-scheme:light){:root{--bg:#f7f7f5;--surface:#fff;--text:#17181c;--muted:#5b5f69;--accent:#2c58d6;color-scheme:light}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:680px;margin:0 auto;padding:56px 20px 80px}
+/* The app icon: a wide tile with a round knob, a square and a circle, on the icon's own dark background. */
+.logo{position:relative;width:56px;height:56px;margin-bottom:28px;border-radius:14px;background:#0f1013}
+.logo span{position:absolute}
+.logo span:nth-child(1){left:11.5px;top:11.5px;width:33px;height:15px;border-radius:4px;background:#6b93ff}
+.logo span:nth-child(2){left:33px;top:15px;width:8px;height:8px;border-radius:50%;background:#2ec4a6}
+.logo span:nth-child(3){left:11.5px;top:29.5px;width:15px;height:15px;border-radius:4px;background:#ffb547}
+.logo span:nth-child(4){left:29.5px;top:29.5px;width:15px;height:15px;border-radius:50%;background:#ff7a6b}
+h1{font-size:40px;line-height:1.1;letter-spacing:-.02em;margin:0 0 12px}
+h2{font-size:20px;margin:40px 0 8px}
+p,li{color:var(--muted)}
+strong{color:var(--text)}
+a{color:var(--accent)}
+.card{background:var(--surface);border-radius:18px;padding:18px 20px;margin:24px 0}
+footer{margin-top:56px;font-size:14px;color:var(--muted)}

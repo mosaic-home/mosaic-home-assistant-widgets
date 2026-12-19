@@ -1,0 +1,2 @@
+• Widgets can now list several devices, such as a group of lights or sensors, in one widget
+• Fixes to the set-up screen: choosing entities and previewing a widget is clearer and more reliable

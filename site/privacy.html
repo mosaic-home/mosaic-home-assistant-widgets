@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy · Mosaic Widgets</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <div class="logo" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <h1>Privacy</h1>
+  <p>Last updated 14 December 2026.</p>
+
+  <h2>The short version</h2>
+  <p><strong>We collect nothing.</strong> Mosaic Widgets has no servers, no analytics, no advertising and no crash
+    reporting. The app and its widgets only talk to the Home Assistant you connect them to.</p>
+
+  <h2>What the app stores, and where</h2>
+  <p>Everything the app stores stays on your phone.</p>
+  <ul>
+    <li><strong>Your login</strong> (a Home Assistant token) is stored on your phone, encrypted with a key held by
+      Android's Keystore. It is never sent anywhere except your Home Assistant.</li>
+    <li><strong>Your Home Assistant's addresses</strong> (home and remote) are stored on your phone so the widgets can
+      pick the right one.</li>
+    <li><strong>Your widgets' settings</strong>: the entities each widget shows, the name you give it, its options
+      (for example what an Ask widget asks) and its colours. They are stored on your phone only, until you remove the
+      widget.</li>
+    <li><strong>What each widget showed last</strong>, so it can be drawn again at once without asking Home
+      Assistant, and the assistant's last answer on an Ask widget.</li>
+    <li><strong>Where people are</strong>, on a Location widget: your Home Assistant sends the positions it has for the
+      people you chose and for your home. The distance is worked out on your phone, which keeps only what the widget
+      shows (the place, the distance and since when), not the positions.</li>
+    <li><strong>Pictures</strong> a widget shows (a camera's picture, media artwork, people's photos) are fetched from
+      your Home Assistant and kept in the app's cache on the phone.</li>
+  </ul>
+  <p>The app's data is not included in Android's backups, and nothing is stored in your Home Assistant.</p>
+
+  <h2>What the app and widgets send to your Home Assistant</h2>
+  <ul>
+    <li><strong>In the app.</strong> While the app is open, it follows your entities' states live and reads your
+      areas, so the previews show your own home. Buttons in a preview work like the widget's.</li>
+    <li><strong>Updates.</strong> Widgets update in the background on the schedule you pick (every 15 minutes up to
+      every 3 hours, or only when you tap them). Each update asks your Home Assistant, straight from the phone, for
+      what the widgets show: entity states, history for graphs, weather forecasts, calendar events and to-do
+      items.</li>
+    <li><strong>Taps.</strong> Tapping a control (turn on a light, start a vacuum, tick off a to-do item) asks your
+      Home Assistant to do it, as the Home Assistant user you signed in as.</li>
+    <li><strong>Ask widgets.</strong> Tapping an Ask widget sends the text you wrote for it to your Home Assistant's
+      Assist conversation agent, and shows the answer on the widget.</li>
+  </ul>
+
+  <h2>Your assistant</h2>
+  <p>What happens to an Ask widget's text inside Home Assistant depends on how you set up Assist there. If you chose
+    a cloud AI service in Home Assistant, Home Assistant sends the text to it under that service's terms. Mosaic
+    Widgets never contacts an AI service itself.</p>
+
+  <h2>Finding Home Assistant</h2>
+  <p>When you sign in, the app looks for Home Assistant on your local network (mDNS). This stays on your network. You
+    can also type the address yourself.</p>
+
+  <h2>Other connections</h2>
+  <p>The links in Settings (this policy and the source code) open in your browser only when you tap them. There are
+    no others.</p>
+
+  <h2>Deleting your data</h2>
+  <p>Removing a widget from the home screen deletes its settings from the phone. "Sign out" removes the login and
+    your Home Assistant's addresses from the phone; to end the login in Home Assistant as well, remove it from your
+    Home Assistant profile (Security, Refresh tokens). Uninstalling the app removes everything it stored on the
+    phone.</p>
+
+  <h2>Children</h2>
+  <p>Mosaic Widgets is meant for adults who run their own Home Assistant. It is not directed at children.</p>
+
+  <h2>Changes</h2>
+  <p>Changes to this policy are published at this address, with a new date at the top.</p>
+
+  <h2>Contact</h2>
+  <p>Questions: open an issue at <a href="https://github.com/mosaic-home/mosaic-home-assistant-widgets/issues">github.com/mosaic-home/mosaic-home-assistant-widgets</a>.</p>
+</main>
+</body>
+</html>

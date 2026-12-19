@@ -1,0 +1,1 @@
+Widgets for your own Home Assistant: lights, climate, sensors, media and more.

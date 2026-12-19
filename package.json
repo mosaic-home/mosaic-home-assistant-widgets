@@ -1,0 +1,47 @@
+{
+  "name": "mosaic-home-assistant-widgets",
+  "private": true,
+  "version": "0.1.1",
+  "description": "Mosaic Home Widgets: home-screen widgets for Home Assistant on Android. Talks only to your own Home Assistant.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit && tsc -p tooling/tsconfig.json",
+    "lint": "eslint . --max-warnings 0",
+    "test": "vitest run",
+    "check": "npm run lint && npm run typecheck && npm run test",
+    "sync": "cap sync android",
+    "android": "node tooling/android.ts"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.5.3",
+    "@capacitor/app": "8.1.2",
+    "@capacitor/core": "8.5.3",
+    "@mosaic-home/capacitor-ha-widgets": "0.1.2",
+    "@mosaic-home/capacitor-home-assistant": "0.1.1",
+    "@mosaic-home/design-system": "0.1.0",
+    "@mosaic-home/ha-client": "0.1.0",
+    "@mosaic-home/ha-widgets": "0.1.2",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.5.3",
+    "@eslint/js": "10.0.1",
+    "@types/node": "24.19.2",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.1.2",
+    "eslint": "10.12.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.71.1",
+    "vite": "8.3.4",
+    "vitest": "5.0.3"
+  }
+}

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Home Assistant on a home network is usually plain http on an IP address, which a domain list
+  cannot describe, so cleartext is allowed. User-installed certificate authorities are trusted so a
+  self-signed Home Assistant works once its certificate is installed on the phone.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="user" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

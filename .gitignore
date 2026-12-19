@@ -1,0 +1,25 @@
+node_modules/
+dist/
+coverage/
+*.log
+.DS_Store
+.vite/
+android/app/build/
+android/build/
+android/.gradle/
+android/local.properties
+android/app/src/main/assets/public/
+android/capacitor-cordova-android-plugins/
+android/app/src/main/assets/capacitor.config.json
+android/app/src/main/assets/capacitor.plugins.json
+android/app/src/main/res/xml/config.xml
+# Signing keys never go into the repository (Android creates its own debug key).
+*.keystore
+*.jks
+*.p12
+*.pem
+android/keystore.properties
+# Unframed screenshot captures; the framed ones are committed.
+store/raw/
+# Draft notes that stay on this machine.
+drafts/

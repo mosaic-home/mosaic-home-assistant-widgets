@@ -1,0 +1,381 @@
+/* The app's own layout; colours, type and controls come from the design system (--mh-* variables). */
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* The page runs edge to edge: bands of the page's ground behind the status bar and the navigation bar, so
+   scrolled content never shows through them. */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+body::before {
+  top: 0;
+  height: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  background: var(--mh-canvas-top);
+}
+
+body::after {
+  bottom: 0;
+  height: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+  background: var(--mh-canvas-bottom);
+}
+
+.page {
+  box-sizing: border-box;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: calc(var(--safe-area-inset-top, env(safe-area-inset-top, 0px)) + 8px) 16px
+    calc(var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)) + 24px);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.center {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+}
+
+.section-title {
+  margin: 0 0 10px;
+  font-size: var(--mh-text-label, 13px);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--mh-text-muted);
+}
+
+.hint,
+.muted {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--mh-text-muted);
+}
+
+.field-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-label {
+  font-size: 13px;
+  color: var(--mh-text-muted);
+}
+
+.editor-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Previews: a widget at home-screen scale. */
+.preview {
+  display: inline-flex;
+  max-width: 100%;
+}
+
+.preview-loading {
+  max-width: 100%;
+  border-radius: var(--mh-radius-xl, 20px);
+  background: var(--mh-surface-raised);
+  opacity: 0.5;
+}
+
+.editor-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 12px 14px;
+  border-radius: var(--mh-radius-xl, 24px);
+  background:
+    radial-gradient(120% 90% at 20% 0%, color-mix(in srgb, var(--mh-accent) 22%, transparent), transparent 60%),
+    linear-gradient(160deg, #3a4a63, #1b2433);
+}
+
+.editor-preview .hint {
+  color: rgb(255 255 255 / 0.75);
+  text-align: center;
+}
+
+/* The save button stays at the bottom on a band of the page's own ground, so nothing shows through around it;
+   at the end of the page it sits below the last field. */
+.editor-actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  margin: 0 -16px calc(-1 * (var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)) + 24px));
+  padding: 12px 16px calc(var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)) + 12px);
+  background: linear-gradient(to bottom, transparent, var(--mh-canvas-bottom) 12px);
+}
+
+/* Move up, move down and remove, beside each entity of a list widget. */
+.entity-order {
+  display: inline-flex;
+  gap: 2px;
+}
+
+/* The gallery of widget types. */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.gallery-item,
+.placed {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 12px;
+  border: var(--mh-border-width, 1px) solid var(--mh-outline, transparent);
+  border-radius: var(--mh-radius-lg, 18px);
+  background: var(--mh-surface);
+  color: var(--mh-text);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+
+.gallery-preview {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80px;
+  padding: 8px 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.gallery-preview .mhw,
+.placed .mhw {
+  zoom: 0.8;
+}
+
+.gallery-name {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.gallery-text {
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--mh-text-muted);
+}
+
+.widget-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.placed {
+  align-items: center;
+  text-align: center;
+}
+
+.placed-empty {
+  justify-content: center;
+  min-height: 120px;
+}
+
+/* Entity picker */
+.picker {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 50vh;
+}
+
+.picker-check {
+  color: var(--mh-accent);
+  font-weight: 700;
+}
+
+/* Onboarding */
+.onboarding {
+  padding-top: calc(var(--safe-area-inset-top, env(safe-area-inset-top, 0px)) + 48px);
+}
+
+/* The app icon: a wide tile with a switch knob, a square and a round tile. */
+.onboarding-logo {
+  position: relative;
+  display: grid;
+  grid-template-columns: 28px 28px;
+  grid-template-rows: 28px 28px;
+  gap: 6px;
+}
+
+.onboarding-logo span {
+  border-radius: 8px;
+}
+
+.onboarding-logo span:nth-child(1) {
+  grid-column: span 2;
+  background: #6b93ff;
+}
+
+.onboarding-logo span:nth-child(1)::after {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 42px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #2ec4a6;
+}
+
+.onboarding-logo span:nth-child(2) {
+  background: #ffb547;
+}
+
+.onboarding-logo span:nth-child(3) {
+  border-radius: 50%;
+  background: #ff7a6b;
+}
+
+.onboarding-title {
+  margin: 0;
+  font-size: 32px;
+  line-height: 1.15;
+  color: var(--mh-heading);
+}
+
+.onboarding-text {
+  margin: 0;
+  line-height: 1.5;
+  color: var(--mh-text-muted);
+}
+
+.howto {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  line-height: 1.45;
+}
+
+/* The template editor: coloured Jinja under a transparent text area with the same metrics. */
+.jinja {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.jinja-tools,
+.jinja-offers {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.jinja-tool,
+.jinja-offer {
+  flex: none;
+  min-width: 40px;
+  min-height: 36px;
+  padding: 0 10px;
+  border: var(--mh-border-width, 1px) solid var(--mh-outline, rgba(127, 127, 127, 0.35));
+  border-radius: 10px;
+  background: var(--mh-surface-raised, transparent);
+  color: var(--mh-text, inherit);
+  font: 600 13px/1 ui-monospace, 'Cascadia Mono', 'Roboto Mono', monospace;
+}
+
+.jinja-tool-bold { font-weight: 800; }
+.jinja-tool-italic { font-style: italic; }
+
+.jinja-offer {
+  color: var(--mh-accent, inherit);
+  font-weight: 500;
+}
+
+.jinja-box {
+  position: relative;
+  border: var(--mh-border-width, 1px) solid var(--mh-outline, rgba(127, 127, 127, 0.35));
+  border-radius: var(--mh-radius-lg, 14px);
+  background: var(--mh-surface, transparent);
+}
+
+.jinja-box.has-error {
+  border-color: var(--mh-danger, #ff6b6b);
+}
+
+.jinja-shade,
+.jinja-input {
+  margin: 0;
+  padding: 12px;
+  font: 14px/1.5 ui-monospace, 'Cascadia Mono', 'Roboto Mono', monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 2;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.jinja-shade {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  color: var(--mh-text, inherit);
+}
+
+.jinja-input {
+  position: relative;
+  display: block;
+  min-height: 132px;
+  resize: vertical;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: transparent;
+  caret-color: var(--mh-text, currentColor);
+}
+
+.jinja-input::placeholder {
+  color: var(--mh-text-muted);
+}
+
+.jinja-input::selection {
+  background: color-mix(in srgb, var(--mh-accent, #8ab4ff) 35%, transparent);
+  color: transparent;
+}
+
+.jt-delim { color: var(--mh-accent, #8ab4ff); font-weight: 700; }
+.jt-keyword { color: var(--mh-home-heat, #ff9a5a); font-weight: 600; }
+.jt-function { color: var(--mh-info, #4fc3f7); }
+.jt-filter { color: var(--mh-success, #5ed6a0); }
+.jt-string { color: var(--mh-warning, #ffc857); }
+.jt-number { color: var(--mh-home-cool, #5ab4ff); }
+.jt-comment { color: var(--mh-text-muted, #8a93a6); font-style: italic; }
+.jt-operator { color: var(--mh-text-muted, #8a93a6); }
+
+.jinja-error {
+  font: 13px/1.4 ui-monospace, 'Cascadia Mono', 'Roboto Mono', monospace;
+  color: var(--mh-danger, #ff6b6b);
+  overflow-wrap: anywhere;
+}
