@@ -39,7 +39,7 @@ export default {
   capture: {
     // A fresh install opens on the sign-in screen; with --keep-data on the widget list.
     launchReady: /^(Sign in|Widgets)$/,
-    // Signs in to the harness (typed token, never printed) and blacks out the wallpaper.
+    // Signs in to the harness (typed token, never printed) and sets a plain gradient wallpaper.
     prepare: shots.prepare,
     permissions: ['POST_NOTIFICATIONS'],
     locale: 'en-GB',
