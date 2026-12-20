@@ -11,7 +11,7 @@ export const OAUTH_CLIENT: OAuthClient = {
   redirectUri: 'https://mosaic-home.github.io/mosaic-home-assistant-widgets/auth/callback',
 };
 
-export const APP_VERSION = '0.1.2';
+export const APP_VERSION = '0.2.0';
 
 export const SOURCE_URL = 'https://github.com/mosaic-home/mosaic-home-assistant-widgets';
 export const PRIVACY_URL = 'https://mosaic-home.github.io/mosaic-home-assistant-widgets/privacy.html';

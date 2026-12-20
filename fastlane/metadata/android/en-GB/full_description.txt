@@ -1,24 +1,27 @@
-Mosaic Widgets puts your Home Assistant on your home screen. Turn on the lights, set the heating, check a sensor or the weather, see who is home, tick off the shopping list or ask your assistant, without opening an app.
+Mosaic Widgets puts your Home Assistant on your home screen. See and control whatever is in it, from a single switch to a whole room, without opening an app.
 
 NOTHING IN BETWEEN
 The widgets talk to your own Home Assistant, straight from your phone. There is no account, no server and no cloud of ours, and nothing to install on your Home Assistant.
 
-26 KINDS OF WIDGET
-• Control: lights (brighter and dimmer), switches, thermostats, blinds and garage doors, locks, fans, media players with artwork and volume, scenes, scripts and buttons, number and list helpers, timers, robot vacuums and mowers, alarms
-• Read: one sensor in big type, a graph over hours or days, the weather now and coming days, a camera's picture, people at home and away, upcoming calendar events, devices with low batteries, which lights are on, which doors and windows are open
+28 KINDS OF WIDGET
+• Control: lights (brighter and dimmer), switches, thermostats, covers, locks, fans, media players with artwork and volume, scenes, scripts and buttons, number and list helpers, timers, robot vacuums and mowers, alarms
+• Read: one sensor in big type, a graph over hours or days, the weather now and coming days, a camera's picture, people at home and away, where someone is and how far from home, upcoming calendar events, devices with low batteries, which lights are on, which doors and windows are open
 • Lists: several entities with their switches, for a room or a set; a to-do list you tick off from the home screen
 • Ask the assistant: a question or command of your own; tap it and the answer shows on the widget
+• Template: your own text from a Home Assistant template, with Markdown for headings, bold, lists and tables
 • Entity: any other entity, with a switch when it has one
 
 SEE IT BEFORE YOU PLACE IT
 • Every widget is previewed with your own entities, live, at the size you pick
 • Choose entities by name or area, give the widget a name, and set its options
-• Colours from the Mosaic Home themes, or matching your phone's light and dark mode; pick an accent, corners and how solid the background is
-• Add a widget straight to your home screen where your launcher allows it, or from the launcher's widget list
+• Widgets use your phone's own colours and corner shape by default (Material You on Android 12 and later). Or pick one of four Mosaic Home looks, an accent, the corners and how solid the background is
+• Add a widget straight to your home screen where your launcher allows it, or from the launcher's widget list, and resize it to any size your launcher offers
 
 ALWAYS UP TO DATE
 • Widgets update in the background every 15 or 30 minutes, every hour or every 3 hours, or only when you tap them
-• Tapping a control acts at once and updates the widget
+• While the app is open, widgets follow your home as it changes
+• Optional: "Live while the screen is on", for wall tablets and dashboards. Changes show within seconds; it keeps a silent notification and uses more battery, and it is off until you turn it on
+• Tapping a control acts at once and the widget updates straight after
 • Works at home and away (your remote address or Nabu Casa), and finds Home Assistant on your network by itself
 
 PRIVACY

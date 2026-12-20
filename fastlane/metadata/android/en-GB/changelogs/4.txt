@@ -1,0 +1,6 @@
+First release: widgets for your own Home Assistant.
+• 28 kinds of widget: lights, thermostats, sensors, graphs, weather, media, cameras, people, lists, calendars and more
+• Previews with your own entities, live, at the size you pick
+• Your phone's colours and corners by default, or four looks, accents and corners of your own
+• Updates in the background, while the app is open, and straight after a tap
+• Optional "Live while the screen is on" for wall tablets and dashboards

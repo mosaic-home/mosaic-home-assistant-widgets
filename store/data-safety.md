@@ -1,6 +1,7 @@
 # Data safety (Google Play)
 
-Worked out from the code for 0.1.0 (this app and the kit packages it installs). Update it whenever a network call
+Worked out from the code for 0.2.0, the first public release (this app and the kit 0.1.5 packages it installs).
+Update it whenever a network call
 or a dependency changes; the privacy policy (site/privacy.html and PRIVACY.md) must say the same.
 
 ## Where data goes
@@ -15,7 +16,9 @@ There is no server of the developer, no analytics, no crash reporting, no ads SD
 merged manifest of each release bundle). Permissions: `INTERNET` and `ACCESS_NETWORK_STATE`; for the opt-in
 "Live while the screen is on" `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_SPECIAL_USE` and `POST_NOTIFICATIONS`
 (asked when the person turns it on); `RECEIVE_BOOT_COMPLETED` to put the background schedule and live mode back
-after a restart. The foreground service's Play Console declaration is in docs/play-foreground-service.md.
+after a restart; `WAKE_LOCK` and `…DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` come from AndroidX (WorkManager) in the
+merged manifest. The foreground service's Play Console declaration is in docs/play-foreground-service.md and
+play-forms.md; the other App content answers are in play-forms.md.
 
 ## What stays on the phone
 
@@ -41,3 +44,15 @@ same answer other Home Assistant clients give.
 | Is all of the user data encrypted in transit? | (not asked when nothing is collected) | Note for a later change: home addresses may be plain http on the local network, by the user's choice |
 | Account creation | The app has no accounts of its own; it signs in to the user's Home Assistant | |
 | Data deletion | (not asked when nothing is collected) | Removing a widget deletes its settings; signing out removes the login; uninstalling removes everything |
+
+## In Play Console (Policy → App content → Data safety)
+
+1. "Does your app collect or share any of the required user data types?" → **No**. Nothing else is asked then.
+2. Privacy policy URL (App content → Privacy policy):
+   https://mosaic-home.github.io/mosaic-home-assistant-widgets/privacy.html
+3. Review summary shown to Play: "No data collected", "No data shared with third parties".
+4. The token stays on the device (Keystore-encrypted storage); all traffic goes only to the user's own Home
+   Assistant, an address the user chose. This is why the answer is "No", the same as Home Assistant's other clients.
+
+Reasons stay valid only while the table above is true: a new network call (a map, a weather service, an analytics or
+crash library) changes the answer and the privacy policy together.

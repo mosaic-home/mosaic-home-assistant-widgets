@@ -1,1 +1,1 @@
-Widgets for your own Home Assistant: lights, climate, sensors, media and more.
+Home-screen widgets for your own Home Assistant: lights, climate, sensors, more.

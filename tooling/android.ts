@@ -42,7 +42,7 @@ function javaHome(): string | undefined {
 const started = Date.now();
 run('npx', ['tsc', '--noEmit'], app);
 run('npx', ['vite', 'build'], app);
-run('npx', ['cap', 'copy', 'android'], app);
+run('npx', ['cap', 'sync', 'android'], app);
 const env = { ...process.env, JAVA_HOME: javaHome() };
 run(windows ? join(android, 'gradlew.bat') : './gradlew', [release ? 'assembleRelease' : 'assembleDebug', '--console=plain', '-q'], android, env);
 

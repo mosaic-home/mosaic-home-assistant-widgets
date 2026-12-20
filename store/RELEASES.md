@@ -1,0 +1,37 @@
+# Mosaic Widgets: releases
+
+One `## <version> (<versionCode>)` section per store release, newest first. The notes go in a fenced block with
+`<lang>` and `</lang>` on their own lines: at most 500 characters per language for Google Play. `publish.ts notes
+<version> --dir store` prints them; `publish.ts listing-check --dir store` counts them. The same text goes to
+fastlane/metadata/android/en-GB/changelogs/<versionCode>.txt for F-Droid.
+
+## 0.2.0 (4)
+
+- **Track:** production (first public release)
+- **Date:** 2026-12-20
+
+```
+<en-GB>
+First release: widgets for your own Home Assistant.
+• 28 kinds of widget: lights, thermostats, sensors, graphs, weather, media, cameras, people, lists, calendars and more
+• Previews with your own entities, live, at the size you pick
+• Your phone's colours and corners by default, or four looks, accents and corners of your own
+• Updates in the background, while the app is open, and straight after a tap
+• Optional "Live while the screen is on" for wall tablets and dashboards
+</en-GB>
+```
+
+<!--
+Template for the next release (copy it above this comment):
+
+## X.Y.Z (versionCode)
+
+- **Track:** internal
+- **Date:** YYYY-MM-DD
+
+```
+<en-GB>
+What changed, in plain words, for the people using the app.
+</en-GB>
+```
+-->
