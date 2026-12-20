@@ -50,6 +50,12 @@ ESPHome, permissive dependencies only, no licence paperwork files) apply here in
   `/sdcard/...` with `MSYS_NO_PATHCONV=1`.
 - Leave test phones as found: remove the widgets you placed and sign out of the harness.
 
+## Store pictures
+
+- Captures (`store/capture.ts`) find things by the words on screen: after changing a screen's text, check its anchors.
+- Look at every raw capture before framing. Give the test home's entities short names: long ones can break mid-word on
+  small widgets. Keep its sensor values changing during the capture, or the widgets show old data.
+
 ## Writing code here
 
 - TypeScript runs directly with Node 22.18 or newer (erasable syntax only).
