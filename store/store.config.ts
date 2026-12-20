@@ -8,8 +8,7 @@
  * Screenshots come from the real app and its real widgets talking to a test Home Assistant (an invented home),
  * never from anyone's own home. See store/README.md.
  *
- * The Play title is the first line of listing.md ("Mosaic Widgets": the full name "Mosaic Widgets for Home
- * Assistant" is 33 characters and Play allows 30).
+ * The Play title is the app name in listing.md ("Mosaic: Home Assistant Widgets"); the pictures carry the app's own name.
  */
 import * as shots from './capture.ts';
 

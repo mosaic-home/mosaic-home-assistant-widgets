@@ -2,14 +2,14 @@
 
 <!--
 The Play listing. fastlane/metadata/android/en-GB/ holds the same text for F-Droid: change both together.
-The app's full name is "Mosaic Widgets for Home Assistant" (33 characters); Play allows 30 in the title.
+The Play title is "Mosaic: Home Assistant Widgets" (exactly Play's 30 characters). Under the icon and in the app it is "Mosaic Widgets".
 Every claim below was checked against the code (see store/README.md). It names the kinds of widget the app has and
 never assumes what someone's home contains.
 -->
 
 ## App name (30 max)
 
-Mosaic Widgets
+Mosaic: Home Assistant Widgets
 
 ## Short description (80 max)
 

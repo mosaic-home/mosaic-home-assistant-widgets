@@ -1,1 +1,1 @@
-Mosaic Widgets
+Mosaic: Home Assistant Widgets

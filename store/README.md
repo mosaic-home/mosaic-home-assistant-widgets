@@ -6,8 +6,7 @@ screenshots and graphics: [store.config.ts](store.config.ts), read by a separate
 of this repository) that captures and frames the screenshots, renders the graphics, checks bundles and talks to
 the Play Developer API. Screenshot capture hooks: [capture.ts](capture.ts).
 
-The Play title is "Mosaic Widgets": the app's full name, "Mosaic Widgets for Home Assistant", is 33 characters and
-Play allows 30.
+The Play title is "Mosaic: Home Assistant Widgets" (exactly Play's 30 characters); under the icon and in the app it is "Mosaic Widgets".
 
 F-Droid reads the same text from `fastlane/metadata/android/en-GB/`: after changing `listing.md` or `RELEASES.md`,
 copy title, short and full description and the newest notes (`changelogs/<versionCode>.txt`) there too.
@@ -46,16 +45,19 @@ the chat app's harness (an invented home) as its non-admin user. Nothing but the
 `capture.ts` drives the app through its own screens (`03-gallery`, `04-editor`, `05-live`) and places widgets for
 the two home-screen shots (`01-home`, `02-colours`): it calls the app's own `HomeWidgets.pin()` through the
 WebView's DevTools socket (the call the editor's Save makes), with widget themes from `src/state/themes.ts`, and
-confirms the launcher's "Add to home screen" sheet. Each home-screen shot starts from a reset launcher
-(`pm clear`), so it always shows exactly its own widgets. Details that matter:
+confirms the launcher's "Add to home screen" sheet, then drags the launcher's resize handles so the page is full.
+Each home-screen shot starts from a reset launcher (`pm clear`), so it always shows exactly its own widgets.
+Details that matter:
 
-- **Emulator:** a Google APIs image with the Pixel launcher. The emulator's own Google, camera and other apps are
-  disabled by the hooks (`pm disable-user`, repeated at every capture) so their icons never show, the wallpaper is
-  dimmed to black (`cmd wallpaper set-dim-amount 1`), and the launcher's search bar and suggested apps (the hotseat
-  band) are painted black in the raw capture of the two home-screen shots.
-- **Phone class at the tool's 1080×1920:** its short launcher cells clip the second line of 1×1 widgets, so the phone
-  home screens use only widgets that fit (the tablets use a fuller set). The gallery shot scrolls to cards that show
-  no media or camera pictures.
+- **Emulator:** an image with the Pixel launcher, booted cold (`-no-snapshot`). The emulator's own Google, camera and
+  other apps are disabled by the hooks (`pm disable-user`, repeated at every capture) so their icons never show. The
+  wallpaper is a plain gradient the hooks draw and set; it also covers the launcher's search bar and suggested apps
+  in the raw capture of the two home-screen shots, with a plain dock drawn in their place.
+- **The test home:** give its entities short, clean names before capturing, and invented media titles without
+  artwork (Home Assistant's demo media and camera pictures aren't ours). Keep a sensor changing for the graph. Pause
+  any timer: a running countdown never lets the screen settle, and the capture times out.
+- **Density:** the hooks change it for some shots: lower for the phone's home screens, where the launcher's narrow
+  cells shorten names, and higher for the 10-inch gallery, which would otherwise reach the camera preview.
 - **Harness token:** read from `harness/.tokens.json` of the chat app's checkout next to this one (override with
   the `HARNESS_TOKENS` environment variable), typed into the sign-in screen in pieces, never printed.
 - **Version in Settings:** `05-live` shows the Settings page's version line: capture from the release's own debug
