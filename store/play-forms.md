@@ -25,8 +25,9 @@ press **Save**, and keep this file in step. Written from the code, PRIVACY.md,
 
 ## Content rating questionnaire (IARC)
 
-- **Email address and category:** the developer contact address, in Play Console only. Category: **Utility,
-  productivity, communication, or other**.
+- **Email address and category:** the developer contact address, in Play Console only. Category: **All other app
+  types**.
+- **Ratings-relevant content in the app package:** No.
 - **Violence** (any kind, also cartoon or fantasy, or towards humans or animals): No.
 - **Sexuality and nudity:** No.
 - **Profanity and crude humour:** No.
@@ -39,6 +40,10 @@ press **Save**, and keep this file in step. Written from the code, PRIVACY.md,
 - **Allows users to purchase digital goods:** No. The app has no purchases.
 - **Unrestricted internet access or a web browser:** No. The app only talks to the user's own Home Assistant; the
   privacy policy and source links in Settings open in the phone's own browser.
+- **Online content** (content that isn't part of the download, AI-generated content included): **Yes**, because an
+  Ask widget shows the reply of the user's own assistant and other widgets show the user's own pictures and media
+  titles. The questions that follow (violence, sexual material, offensive language, drugs) are all **No**: the app
+  supplies no such content.
 - **Generative AI features:** the app has none of its own (see *AI-generated content* above).
 - **Expected result:** rated for all ages (IARC 3+, PEGI 3, ESRB Everyone). The target audience stays 18 and over:
   the two are independent answers.
