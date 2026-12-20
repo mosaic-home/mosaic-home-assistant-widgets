@@ -11,7 +11,10 @@
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
         <item name="android:background">@null</item>
-        <item name="android:windowBackground">@color/splash_background</item>
+        <!-- Behind the system bars where the page itself isn't drawn (Android 14 and older, older WebViews). -->
+        <item name="android:windowBackground">@color/page_top</item>
+        <item name="android:statusBarColor">@color/page_top</item>
+        <item name="android:navigationBarColor">@color/page_bottom</item>
     </style>
 
     <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">

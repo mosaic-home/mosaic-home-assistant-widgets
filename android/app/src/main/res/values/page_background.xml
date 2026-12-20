@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The page's own background at its top and bottom edge, light theme (the design system's canvas colours). -->
+<resources>
+    <color name="page_top">#F7F4EF</color>
+    <color name="page_bottom">#E8E2D9</color>
+</resources>
