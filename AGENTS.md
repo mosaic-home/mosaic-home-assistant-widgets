@@ -9,7 +9,9 @@ ESPHome, permissive dependencies only, no licence paperwork files) apply here in
 - **Nothing in between.** The app and its widgets talk only to the person's own Home Assistant. No servers of
   ours, no telemetry, no third-party services, no crash reporting.
 - **No coupling to one setup.** Never assume entity names, areas, agents, languages or anyone's home. Everything
-  comes from whatever the person's Home Assistant has. No real hostnames, addresses, entity ids or names in code,
+  comes from whatever the person's Home Assistant has. Never assume what a home contains or what an entity means
+  (defaults, store text and screenshots included): no special treatment of some devices over others, only options
+  the person sets. No real hostnames, addresses, entity ids or names in code,
   tests, docs or commits: use generic examples (`light.kitchen`, `climate.hall`, `homeassistant.local`).
 - **Widget logic lives in the kit.** Widget types, what they fetch and what they show belong in
   `@mosaic-home/ha-widgets`; the home-screen side in `@mosaic-home/capacitor-ha-widgets`. This app only lets people
