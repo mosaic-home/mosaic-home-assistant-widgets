@@ -3,15 +3,15 @@ import type { EntityState } from '@mosaic-home/ha-widgets';
 import { apply, completions, tokenize, wrap, type Completion } from './jinja.ts';
 
 /** Snippets on the toolbar: Jinja goes around the selection, Markdown wraps it. */
-const SNIPPETS: readonly { label: string; title: string; before: string; after: string; line?: boolean }[] = [
+const SNIPPETS: readonly { label: string; title: string; before: string; after: string; line?: boolean; markdown?: boolean }[] = [
   { label: '{{ }}', title: 'Value', before: '{{ ', after: ' }}' },
   { label: 'if', title: 'If', before: '{% if  %}', after: '{% endif %}' },
   { label: 'for', title: 'For each', before: '{% for x in  %}', after: '{% endfor %}' },
-  { label: 'B', title: 'Bold', before: '**', after: '**' },
-  { label: 'I', title: 'Italic', before: '*', after: '*' },
-  { label: 'H', title: 'Heading', before: '## ', after: '', line: true },
-  { label: '•', title: 'List', before: '- ', after: '', line: true },
-  { label: '▦', title: 'Table', before: '| Name | Value |\n|---|---|\n| ', after: ' |  |', line: true },
+  { label: 'B', title: 'Bold', before: '**', after: '**', markdown: true },
+  { label: 'I', title: 'Italic', before: '*', after: '*', markdown: true },
+  { label: 'H', title: 'Heading', before: '## ', after: '', line: true, markdown: true },
+  { label: '•', title: 'List', before: '- ', after: '', line: true, markdown: true },
+  { label: '▦', title: 'Table', before: '| Name | Value |\n|---|---|\n| ', after: ' |  |', line: true, markdown: true },
 ];
 
 /**
@@ -24,6 +24,7 @@ export function JinjaEditor({
   placeholder,
   states,
   error,
+  markdown = true,
   onChange,
 }: {
   label: string;
@@ -32,6 +33,8 @@ export function JinjaEditor({
   states: Record<string, EntityState>;
   /** Home Assistant's message when it can't render the template. */
   error?: string | null | undefined;
+  /** False: a short field that grows with its text, its tools shown while it is being edited. */
+  markdown?: boolean;
   onChange: (value: string) => void;
 }) {
   const area = useRef<HTMLTextAreaElement>(null);
@@ -89,10 +92,10 @@ export function JinjaEditor({
   };
 
   return (
-    <div className="jinja">
+    <div className={markdown ? 'jinja' : 'jinja is-short'}>
       <span className="field-label">{label}</span>
       <div className="jinja-tools" role="toolbar" aria-label="Insert">
-        {SNIPPETS.map((s) => (
+        {SNIPPETS.filter((s) => markdown || !s.markdown).map((s) => (
           <button key={s.title} type="button" className={`jinja-tool jinja-tool-${s.title.toLowerCase().replace(/\s+/g, '-')}`} title={s.title} aria-label={s.title} onMouseDown={(e) => e.preventDefault()} onClick={() => snippet(s)}>
             {s.label}
           </button>
@@ -117,7 +120,7 @@ export function JinjaEditor({
           autoCapitalize="off"
           autoCorrect="off"
           autoComplete="off"
-          rows={5}
+          rows={markdown ? 5 : 1}
           onChange={(e) => {
             onChange(e.target.value);
             setCursor(e.target.selectionStart);

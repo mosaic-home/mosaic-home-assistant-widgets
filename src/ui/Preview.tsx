@@ -35,7 +35,8 @@ export function Preview({
 }) {
   const dark = useDarkMode();
   const [answer, setAnswer] = useState<{ text: string; at: number } | undefined>();
-  const view = useLiveView(home, config, answer);
+  // While editing, a template that stops rendering keeps its last good look; the error shows under its block.
+  const view = useLiveView(home, config, answer, interactive);
   const run = (action: Action) => {
     if (action.kind === 'assist') setAnswer({ text: 'Asking…', at: Date.now() });
     void home

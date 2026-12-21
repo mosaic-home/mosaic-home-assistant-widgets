@@ -16,7 +16,7 @@ import {
   TextArea,
   TextField,
 } from '@mosaic-home/design-system/react';
-import { nameOf, widgetType, withDefaults, type CellSize, type EntityState, type OptionSpec, type WidgetConfig } from '@mosaic-home/ha-widgets';
+import { listenersFor, nameOf, widgetType, withDefaults, wrapBlocks, type CellSize, type EntityState, type OptionSpec, type WidgetConfig } from '@mosaic-home/ha-widgets';
 import type { WidgetTheme } from '@mosaic-home/capacitor-ha-widgets';
 import type { Home } from '../state/home.ts';
 import { useObservable } from '../state/observable.ts';
@@ -24,6 +24,7 @@ import { ACCENTS, CORNERS, LOOKS, lookOf, widgetTheme, type LookId } from '../st
 import { EntityPicker, entityMark, isPeople } from './EntityPicker.tsx';
 import { JinjaEditor } from './JinjaEditor.tsx';
 import { Preview } from './Preview.tsx';
+import { TemplateBlocks } from './TemplateBlocks.tsx';
 
 export interface Draft {
   /** new: added from the app; placed: a widget on the home screen; configure: the launcher is placing it. */
@@ -50,6 +51,8 @@ function previewSizes(min: CellSize, usual: CellSize): CellSize[] {
 }
 
 const sizeLabel = (s: CellSize) => `${s.width}×${s.height}`;
+/** The Template widget's options shown as plain fields; its blocks have their own editor. */
+const TEMPLATE_FIELDS: readonly string[] = ['target', 'tap'];
 /** The preview-size choice that shows a placed widget at its own size. */
 const AS_PLACED = 'placed';
 
@@ -95,6 +98,7 @@ export function Editor({
   }
 
   const setOption = (id: string, value: string | number | boolean) => setConfig((c) => ({ ...c, options: { ...c.options, [id]: value } }));
+  const isTemplate = type.id === 'template';
   const needsEntity = type.entities.count !== 'none';
   const many = type.entities.count === 'many';
   const fewest = type.entities.min ?? (type.entities.count === 'one' ? 1 : 0);
@@ -115,7 +119,16 @@ export function Editor({
     setSaving(true);
     setError(null);
     try {
-      await onSave({ ...draft, config: { ...config, name: config.name?.trim() || undefined } as WidgetConfig, theme });
+      let saved = { ...config, name: config.name?.trim() || undefined } as WidgetConfig;
+      if (isTemplate) {
+        // Keep what the template reads, so the home screen redraws it only when that changes.
+        const wrapped = wrapBlocks(saved);
+        const result = wrapped ? await home.renderTemplate(wrapped.template) : null;
+        const listeners = result && 'text' in result && result.listeners ? listenersFor(saved, result.listeners) : undefined;
+        const { listeners: _old, ...rest } = saved;
+        saved = listeners ? { ...rest, listeners } : rest;
+      }
+      await onSave({ ...draft, config: saved, theme });
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Could not save the widget');
     } finally {
@@ -185,6 +198,8 @@ export function Editor({
         </section>
       ) : null}
 
+      {isTemplate ? <TemplateBlocks home={home} config={config} states={states ?? {}} onChange={setConfig} /> : null}
+
       <section className="editor-fields">
         <TextField
           label="Name"
@@ -194,6 +209,7 @@ export function Editor({
           onChange={(e) => setConfig((c) => ({ ...c, name: e.target.value }))}
         />
         {type.options
+          .filter((spec) => !isTemplate || TEMPLATE_FIELDS.includes(spec.id))
           .filter((spec) => !('when' in spec && spec.when) || withDefaults(config).options[spec.when.option] === spec.when.value)
           .map((spec) =>
             spec.kind === 'text' && spec.format === 'jinja' ? (

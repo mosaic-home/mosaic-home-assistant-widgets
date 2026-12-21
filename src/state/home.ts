@@ -16,7 +16,7 @@ import {
 } from '@mosaic-home/ha-client';
 import { capacitorHttp, storeTokens } from '@mosaic-home/capacitor-home-assistant';
 import { homeWidgets } from '@mosaic-home/capacitor-ha-widgets';
-import { needsFor, type Action, type EntityState, type TemplateResult, type WidgetConfig, type WidgetContext, type WidgetData } from '@mosaic-home/ha-widgets';
+import { needsFor, type Action, type EntityState, type TemplateListeners, type TemplateResult, type WidgetConfig, type WidgetContext, type WidgetData } from '@mosaic-home/ha-widgets';
 import { OAUTH_CLIENT } from '../config.ts';
 import { saveAccount, type Account, type InstanceUrls } from './account.ts';
 import { Observable } from './observable.ts';
@@ -295,11 +295,20 @@ export class Home {
       };
       const timer = setTimeout(() => finish({ error: 'Home Assistant took too long' }), 10_000);
       this.connection
-        .subscribe<{ result?: unknown; error?: string }>(
+        .subscribe<{ result?: unknown; error?: string; listeners?: Partial<TemplateListeners> }>(
           { type: 'render_template', template, report_errors: true, timeout: 5 },
           (event) => {
-            if (typeof event.error === 'string') finish({ error: event.error });
-            else finish({ text: event.result === undefined || event.result === null ? '' : typeof event.result === 'string' ? event.result : typeof event.result === 'object' ? JSON.stringify(event.result) : String(event.result) });
+            if (typeof event.error === 'string') {
+              finish({ error: event.error });
+              return;
+            }
+            const text = event.result === undefined || event.result === null ? '' : typeof event.result === 'string' ? event.result : typeof event.result === 'object' ? JSON.stringify(event.result) : String(event.result);
+            const l = event.listeners;
+            // What the template reads, so the home screen redraws it only when those change.
+            const listeners: TemplateListeners | undefined = l
+              ? { entities: Array.isArray(l.entities) ? l.entities : [], domains: Array.isArray(l.domains) ? l.domains : [], all: l.all === true, time: l.time === true }
+              : undefined;
+            finish(listeners ? { text, listeners } : { text });
           },
           { persistent: false },
         )

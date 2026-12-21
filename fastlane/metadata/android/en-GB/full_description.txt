@@ -8,7 +8,7 @@ The widgets talk to your own Home Assistant, straight from your phone. There is 
 • Read: one sensor in big type, a graph over hours or days, the weather now and coming days, a camera's picture, people at home and away, where someone is and how far from home, upcoming calendar events, devices with low batteries, which lights are on, which doors and windows are open
 • Lists: several entities with their switches, for a room or a set; a to-do list you tick off from the home screen
 • Ask the assistant: a question or command of your own; tap it and the answer shows on the widget
-• Template: your own text from a Home Assistant template, with Markdown for headings, bold, lists and tables
+• Template: your own widget from Home Assistant templates: icon, title, value, rows, bar and colour, or text with Markdown
 • Entity: any other entity, with a switch when it has one
 
 SEE IT BEFORE YOU PLACE IT

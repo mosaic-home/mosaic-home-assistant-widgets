@@ -23,7 +23,7 @@ and their looks from the [Mosaic Home design system](https://github.com/mosaic-h
 | Read | Sensor, Graph, Weather, Camera, People, Location, Calendar, Batteries, Lights on, Doors and windows |
 | Lists | Several entities (a room, a floor, a set), To-do list (tick items off) |
 | Ask | Ask the assistant: a question or command of your own, answered on the widget |
-| Your own | Template: text of your own from a Home Assistant template, with Markdown |
+| Your own | Template: a widget of your own from Home Assistant templates (icon, title, value, rows, bar, colour, or Markdown text) |
 | Anything else | Entity: any entity's state, with a switch when it has one |
 
 ## Features

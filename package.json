@@ -1,7 +1,7 @@
 {
   "name": "mosaic-home-assistant-widgets",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Mosaic Home Widgets: home-screen widgets for Home Assistant on Android. Talks only to your own Home Assistant.",
   "license": "Apache-2.0",
   "type": "module",

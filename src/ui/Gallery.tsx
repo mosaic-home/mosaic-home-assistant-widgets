@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { Alert, IconButton, PageHeader } from '@mosaic-home/design-system/react';
-import { WIDGET_TYPES, newConfig, widgetType, type WidgetConfig, type WidgetType } from '@mosaic-home/ha-widgets';
+import { WIDGET_TYPES, newConfig, starterConfig, widgetType, type WidgetConfig, type WidgetType } from '@mosaic-home/ha-widgets';
 import type { PlacedWidget, WidgetTheme } from '@mosaic-home/capacitor-ha-widgets';
 import type { Home } from '../state/home.ts';
 import { useObservable } from '../state/observable.ts';
@@ -8,14 +8,12 @@ import { DEFAULT_THEME } from '../state/themes.ts';
 import { entityChoices } from './EntityPicker.tsx';
 import { Preview } from './Preview.tsx';
 
-/** What the gallery's Template card shows: the time, the date and the sun, which every Home Assistant has. */
-export const SAMPLE_TEMPLATE = "## {{ now().strftime('%H:%M') }}\n{{ now().strftime('%A %-d %B') }}\n*{{ states('sun.sun') | replace('_', ' ') | capitalize }}*";
-
 /** A starting config for a type: the first fitting entity in the person's home, so its preview shows something real. */
 export function sampleConfig(type: WidgetType, states: Parameters<typeof entityChoices>[0], areas: Record<string, string>): WidgetConfig {
   if (type.entities.count === 'none' || (type.id === 'people' && type.entities.count === 'many')) {
     if (type.id === 'assist') return { ...newConfig(type.id), options: { ...newConfig(type.id).options, prompt: 'Which lights are on?' } };
-    if (type.id === 'template') return { ...newConfig(type.id), options: { ...newConfig(type.id).options, template: SAMPLE_TEMPLATE } };
+    // Everyone in the home, with where they are: every Home Assistant has people.
+    if (type.id === 'template') return starterConfig('person');
     return newConfig(type.id);
   }
   const choices = entityChoices(states, areas, type.entities.domains).filter((s) => s.state !== 'unavailable');

@@ -354,6 +354,7 @@ body::after {
   background: transparent;
   color: transparent;
   caret-color: var(--mh-text, currentColor);
+  border-radius: inherit;
 }
 
 .jinja-input::placeholder {
@@ -378,4 +379,54 @@ body::after {
   font: 13px/1.4 ui-monospace, 'Cascadia Mono', 'Roboto Mono', monospace;
   color: var(--mh-danger, #ff6b6b);
   overflow-wrap: anywhere;
+}
+
+/* A short field: as tall as its coloured text, which is laid out here, its tools under it while it is being edited. */
+.jinja.is-short .jinja-shade {
+  position: relative;
+  min-height: 45px;
+}
+
+.jinja.is-short .jinja-input {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  min-height: 0;
+  resize: none;
+  overflow: hidden;
+}
+
+.jinja.is-short .jinja-tools {
+  display: none;
+  order: 1;
+}
+
+.jinja.is-short:focus-within .jinja-tools {
+  display: flex;
+}
+
+/* Template blocks: each block's live value sits on its label's line, the remove button at the end. */
+.template-block {
+  position: relative;
+}
+
+.template-block-head {
+  position: absolute;
+  top: -6px;
+  right: 0;
+  left: 96px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  min-width: 0;
+}
+
+.template-block-live {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  color: var(--mh-text-muted);
 }

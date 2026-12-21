@@ -60,4 +60,4 @@ ESPHome, permissive dependencies only, no licence paperwork files) apply here in
 
 - TypeScript runs directly with Node 22.18 or newer (erasable syntax only).
 - Multi-line edits from shell heredocs mangle backslashes; use the file tools.
-- Commit finished work once the checks pass: exact paths, never `git add -A`; no pushing.
+- Never commit or push unless the owner himself asks for that one (workspace AGENTS.md, first rule).

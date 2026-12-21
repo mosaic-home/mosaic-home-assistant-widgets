@@ -5,6 +5,22 @@ One `## <version> (<versionCode>)` section per store release, newest first. The 
 <version> --dir store` prints them; `publish.ts listing-check --dir store` counts them. The same text goes to
 fastlane/metadata/android/en-GB/changelogs/<versionCode>.txt for F-Droid.
 
+## 0.3.0 (5)
+
+- **Track:** production
+- **Date:** not released
+
+```
+<en-GB>
+Make your own widget from Home Assistant templates.
+• Template widget: icon, title, big value, rows, bar and colour, each with its live value and Home Assistant's error beside it
+• Ready-made starts: where someone is, open doors and windows, sunset countdown, energy today
+• Small widgets have room for the name and state again
+• Fixed "Mosaic Widgets isn't responding" after tapping a widget
+• Signing in with a remote or keyboard starts on the user name
+</en-GB>
+```
+
 ## 0.2.0 (4)
 
 - **Track:** production (first public release)

@@ -23,3 +23,5 @@ android/keystore.properties
 store/raw/
 # Draft notes that stay on this machine.
 drafts/
+# Local state of device tools
+runs/
