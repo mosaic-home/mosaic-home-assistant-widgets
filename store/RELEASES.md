@@ -5,7 +5,7 @@ One `## <version> (<versionCode>)` section per store release, newest first. The 
 <version> --dir store` prints them; `publish.ts listing-check --dir store` counts them. The same text goes to
 fastlane/metadata/android/en-GB/changelogs/<versionCode>.txt for F-Droid.
 
-## 0.4.0 (6)
+## 0.4.0 (7)
 
 - **Track:** production
 - **Date:** not released
