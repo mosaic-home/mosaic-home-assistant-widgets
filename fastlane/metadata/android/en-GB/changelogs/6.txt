@@ -1,0 +1,4 @@
+Widgets say what is true about your devices.
+• Offline devices show Offline, never Off
+• A widget that couldn't update for a while shows when it last did
+• A tap switches by what the widget shows, and only if that is still so: an out-of-date widget redraws instead

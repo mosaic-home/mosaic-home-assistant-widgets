@@ -5,6 +5,20 @@ One `## <version> (<versionCode>)` section per store release, newest first. The 
 <version> --dir store` prints them; `publish.ts listing-check --dir store` counts them. The same text goes to
 fastlane/metadata/android/en-GB/changelogs/<versionCode>.txt for F-Droid.
 
+## 0.4.0 (6)
+
+- **Track:** production
+- **Date:** not released
+
+```
+<en-GB>
+Widgets say what is true about your devices.
+• Offline devices show Offline, never Off
+• A widget that couldn't update for a while shows when it last did
+• A tap switches by what the widget shows, and only if that is still so: an out-of-date widget redraws instead
+</en-GB>
+```
+
 ## 0.3.0 (5)
 
 - **Track:** production

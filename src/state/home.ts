@@ -338,6 +338,13 @@ export class Home {
   /** Runs a widget's action from a preview: a service call, or a question to the assistant. */
   async run(action: Action): Promise<string | null> {
     if (action.kind === 'service') {
+      // A call chosen from what a widget showed is made only while that is still so; the preview already draws the live state.
+      const states = this.state.get().states ?? {};
+      const changed = action.expect?.some(({ entity_id, state }) => {
+        const live = states[entity_id]?.state;
+        return live === undefined || live === 'unavailable' || live === 'unknown' || live !== state;
+      });
+      if (changed) return null;
       await this.connection.command({ type: 'call_service', domain: action.domain, service: action.service, service_data: action.data ?? {} });
       this.clearCache();
       return null;
