@@ -1,0 +1,3 @@
+Safer connections away from home.
+• If your saved address is unencrypted, the app offers to sign in again with https. Your widgets stay
+• The chosen preview size is readable again

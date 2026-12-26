@@ -1,8 +1,9 @@
 import { useState, type CSSProperties } from 'react';
 import { iconPath } from '@mosaic-home/ha-widgets/icons';
+import { confirm } from '@mosaic-home/design-system/react';
 import { WidgetView } from '@mosaic-home/ha-widgets/react';
-import { gridDp, type Action, type CellSize, type WidgetConfig } from '@mosaic-home/ha-widgets';
-import type { WidgetTheme } from '@mosaic-home/capacitor-ha-widgets';
+import { confirmationFor, gridDp, type Action, type CellSize, type WidgetConfig } from '@mosaic-home/ha-widgets';
+import { homeWidgets, type WidgetTheme } from '@mosaic-home/capacitor-ha-widgets';
 import type { Home } from '../state/home.ts';
 import { launcher } from '../state/launcher.ts';
 import { useObservable } from '../state/observable.ts';
@@ -37,7 +38,10 @@ export function Preview({
   const [answer, setAnswer] = useState<{ text: string; at: number } | undefined>();
   // While editing, a template that stops rendering keeps its last good look; the error shows under its block.
   const view = useLiveView(home, config, answer, interactive);
-  const run = (action: Action) => {
+  // As on the home screen: with "ask before acting" on, a tap that changes something asks first.
+  const run = async (action: Action) => {
+    const asked = view ? confirmationFor(view, action) : null;
+    if (asked && (await homeWidgets.getConfirm()) && !(await confirm({ title: asked.question, confirmLabel: asked.button }))) return;
     if (action.kind === 'assist') setAnswer({ text: 'Asking…', at: Date.now() });
     void home
       .run(action)
@@ -60,7 +64,7 @@ export function Preview({
           dp={box}
           icon={iconPath}
           picture={(picture) => home.pictureUrl(picture)}
-          {...(interactive ? { onAction: run } : {})}
+          {...(interactive ? { onAction: (action: Action) => void run(action) } : {})}
         />
       ) : (
         <div className="preview-loading" style={{ width: box.width, height: box.height }} />

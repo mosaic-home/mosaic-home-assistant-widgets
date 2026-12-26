@@ -5,6 +5,7 @@ import {
   getCloudStatus,
   getConfig,
   getHistory,
+  isHaError,
   isLocalUrl,
   listAreas,
   listRegistryEntities,
@@ -19,6 +20,7 @@ import { homeWidgets } from '@mosaic-home/capacitor-ha-widgets';
 import { needsFor, type Action, type EntityState, type TemplateListeners, type TemplateResult, type WidgetConfig, type WidgetContext, type WidgetData } from '@mosaic-home/ha-widgets';
 import { OAUTH_CLIENT } from '../config.ts';
 import { saveAccount, type Account, type InstanceUrls } from './account.ts';
+import { encryptedUrls } from './https.ts';
 import { Observable } from './observable.ts';
 import { ChangeBatcher, changedEntityIds } from './widgetSync.ts';
 
@@ -30,6 +32,8 @@ export interface HomeState {
   states: Record<string, EntityState> | null;
   /** Area name of each entity that has one (directly or through its device). */
   areas: Record<string, string>;
+  /** Every address saved for this account. */
+  urls: InstanceUrls;
 }
 
 interface Compressed {
@@ -64,8 +68,10 @@ export class Home {
   readonly account: Account;
   readonly connection: HaConnection;
   readonly tokens: TokenManager;
-  readonly state = new Observable<HomeState>({ connection: { status: 'idle' }, route: null, config: null, states: null, areas: {} });
+  readonly state: Observable<HomeState>;
   private urls: InstanceUrls;
+  /** Set by stop(): this sign-in saves nothing any more, so it cannot overwrite the one that replaced it. */
+  private stopped = false;
   private readonly wrongServers = new Set<string>();
   private unsubscribeStates: (() => Promise<void>) | null = null;
   private readonly cache = new Map<string, { at: number; value: unknown }>();
@@ -76,12 +82,15 @@ export class Home {
   constructor(account: Account, tokens: Tokens) {
     this.account = account;
     this.urls = account.urls;
+    this.state = new Observable<HomeState>({ connection: { status: 'idle' }, route: null, config: null, states: null, areas: {}, urls: account.urls });
     this.tokens = new TokenManager({
       http: capacitorHttp,
       client: OAUTH_CLIENT,
       tokens,
       baseUrl: () => this.state.get().route?.url ?? this.urls.setup ?? '',
-      onTokens: (fresh) => void storeTokens(account.id, fresh).catch(() => undefined),
+      onTokens: (fresh) => {
+        if (!this.stopped) void storeTokens(account.id, fresh).catch(() => undefined);
+      },
       trustAuthFailure: (url) => this.trustAuthFailure(url),
       onUntrustedAuthFailure: (url) => this.wrongServers.add(url),
     });
@@ -100,6 +109,7 @@ export class Home {
   }
 
   stop(): void {
+    this.stopped = true;
     for (const stop of this.stops) stop();
     this.widgetChanges.stop();
     void this.unsubscribeStates?.().catch(() => undefined);
@@ -147,8 +157,10 @@ export class Home {
       };
       const cloud = await getCloudStatus(conn).catch(() => null);
       if (cloud?.logged_in && cloud.remote_enabled && cloud.remote_domain) urls.cloud = `https://${cloud.remote_domain}`;
-      this.urls = urls;
-      saveAccount({ ...this.account, urls, instanceName: config.location_name });
+      if (this.stopped) return;
+      this.urls = this.account.secureOnly ? encryptedUrls(urls) : urls;
+      this.state.update((s) => ({ ...s, urls: this.urls }));
+      saveAccount({ ...this.account, urls: this.urls, instanceName: config.location_name });
       this.syncWidgets();
     } catch {
       // The previews work without it.
@@ -293,7 +305,7 @@ export class Home {
         resolve(value);
         void stop?.({ cancel: true });
       };
-      const timer = setTimeout(() => finish({ error: 'Home Assistant took too long' }), 10_000);
+      const timer = setTimeout(() => finish({ error: 'Home Assistant took too long', failed: true }), 10_000);
       this.connection
         .subscribe<{ result?: unknown; error?: string; listeners?: Partial<TemplateListeners> }>(
           { type: 'render_template', template, report_errors: true, timeout: 5 },
@@ -316,7 +328,10 @@ export class Home {
           stop = unsubscribe;
           if (done) void unsubscribe({ cancel: true });
         })
-        .catch((error: unknown) => finish({ error: error instanceof Error ? error.message : String(error) }));
+        // Only "template_error" is about the template; anything else is Home Assistant failing the request.
+        .catch((error: unknown) =>
+          finish({ error: error instanceof Error ? error.message : String(error), ...(isHaError(error) && error.code === 'template_error' ? {} : { failed: true }) }),
+        );
     });
     this.rendered.set(template, { at: Date.now(), result });
     return result;

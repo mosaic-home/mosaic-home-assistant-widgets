@@ -20,7 +20,10 @@ export function Settings({ home, onBack, onSignOut }: { home: Home; onBack: () =
   const [refreshing, setRefreshing] = useState(false);
   const [live, setLive] = useState<LiveState | null>(null);
 
+  const [ask, setAsk] = useState<boolean | null>(null);
+
   useEffect(() => {
+    void homeWidgets.getConfirm().then(setAsk);
     void homeWidgets.getInterval().then((minutes) => setIntervalValue(String(minutes)));
     void homeWidgets.getLive().then(setLive);
   }, []);
@@ -28,6 +31,11 @@ export function Settings({ home, onBack, onSignOut }: { home: Home; onBack: () =
   const changeLive = async (on: boolean) => {
     setLive((s) => (s ? { ...s, on } : s));
     setLive(await homeWidgets.setLive(on));
+  };
+
+  const changeAsk = (on: boolean) => {
+    setAsk(on);
+    void homeWidgets.setConfirm(on);
   };
 
   const changeInterval = (value: string) => {
@@ -83,6 +91,7 @@ export function Settings({ home, onBack, onSignOut }: { home: Home; onBack: () =
             onChange={(e) => void changeLive(e.target.checked)}
           />
         ) : null}
+        {ask !== null && homeWidgets.available ? <Switch row label="Ask before acting" checked={ask} onChange={(e) => changeAsk(e.target.checked)} /> : null}
         <Button icon="refresh" loading={refreshing} onClick={() => void refresh()}>
           Update all widgets now
         </Button>

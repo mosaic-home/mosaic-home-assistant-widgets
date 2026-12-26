@@ -116,6 +116,19 @@ body::after {
   text-align: center;
 }
 
+/* The preview's ground is dark in every theme: the chosen size keeps the theme's own surface under its tint. */
+.editor-preview .mh-chip--selectable[aria-pressed='true'] {
+  background: linear-gradient(var(--mh-accent-soft), var(--mh-accent-soft)), var(--mh-surface-raised);
+}
+
+/* The buttons under the text of the https offer. */
+.offer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
 /* The save button stays at the bottom on a band of the page's own ground, so nothing shows through around it;
    at the end of the page it sits below the last field. */
 .editor-actions {

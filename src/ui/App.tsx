@@ -1,17 +1,19 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { App as CapacitorApp } from '@capacitor/app';
 import { BottomSheet, Button, Spinner } from '@mosaic-home/design-system/react';
-import { capacitorHttp, loadTokens, storeTokens } from '@mosaic-home/capacitor-home-assistant';
+import { capacitorHttp, forgetTokens, loadTokens, storeTokens } from '@mosaic-home/capacitor-home-assistant';
 import { homeWidgets, type PlacedWidget } from '@mosaic-home/capacitor-ha-widgets';
 import { newConfig, widgetType, type WidgetConfig } from '@mosaic-home/ha-widgets';
 import { revokeTokens, type Tokens } from '@mosaic-home/ha-client';
 import { forgetAccount, loadAccount, saveAccount, type Account } from '../state/account.ts';
+import { replaceSignIn } from '../state/https.ts';
 import { Home } from '../state/home.ts';
 import { useObservable } from '../state/observable.ts';
 import { loadLauncher } from '../state/launcher.ts';
 import { DEFAULT_THEME } from '../state/themes.ts';
 import { Editor, type Draft } from './Editor.tsx';
 import { Gallery, sampleConfig } from './Gallery.tsx';
+import { HttpsOffer } from './HttpsOffer.tsx';
 import { Onboarding } from './Onboarding.tsx';
 import { Settings } from './Settings.tsx';
 
@@ -33,6 +35,10 @@ export function App() {
   const [support, setSupport] = useState({ engine: true, pinning: false });
   const [screen, setScreen] = useState<Screen>({ kind: 'gallery' });
   const [howTo, setHowTo] = useState(false);
+  /** The https address to sign in again with, while that sign-in is open. */
+  const [secureAddress, setSecureAddress] = useState<string | null>(null);
+  /** "Later" on the https offer: hidden until the app next starts. */
+  const [secureLater, setSecureLater] = useState(false);
   const pendingOpen = useRef<number | null>(null);
 
   const reloadPlaced = useCallback(() => {
@@ -112,6 +118,8 @@ export function App() {
     const handle = CapacitorApp.addListener('backButton', () => {
       if (configure) {
         void homeWidgets.finishConfigure(configure.widgetId);
+      } else if (secureAddress !== null) {
+        setSecureAddress(null);
       } else if (screen.kind !== 'gallery') {
         setScreen({ kind: 'gallery' });
       } else {
@@ -119,7 +127,7 @@ export function App() {
       }
     });
     return () => void handle.then((h) => h.remove());
-  }, [configure, screen]);
+  }, [configure, screen, secureAddress]);
 
   const signedIn = (account: Account, tokens: Tokens) => {
     saveAccount(account);
@@ -128,6 +136,34 @@ export function App() {
       next.start();
       setHome(next);
     });
+  };
+
+  /** Signed in again over https: the new login takes the old one's place; the widgets stay as they are. */
+  const signedInAgain = async (old: Home, account: Account, tokens: Tokens) => {
+    const startWith = (who: Account, its: Tokens) => {
+      const next = new Home(who, its);
+      next.start();
+      setHome(next);
+    };
+    const oldTokens = old.tokens.current;
+    const oldAccount = loadAccount() ?? old.account;
+    await replaceSignIn(
+      { id: old.account.id, refreshToken: oldTokens.refreshToken, baseUrl: old.baseUrl },
+      { id: account.id, baseUrl: account.urls.setup ?? '' },
+      {
+        stopOld: () => old.stop(),
+        storeNew: () => storeTokens(account.id, tokens),
+        restoreOld: () => startWith(oldAccount, oldTokens),
+        startNew: () => {
+          saveAccount(account);
+          startWith(account, tokens);
+          setSecureAddress(null);
+          setScreen({ kind: 'gallery' });
+        },
+        forgetOld: () => forgetTokens(old.account.id),
+        revoke: (baseUrl, refreshToken) => revokeTokens(capacitorHttp, baseUrl, refreshToken),
+      },
+    );
   };
 
   const signOut = async () => {
@@ -169,6 +205,10 @@ export function App() {
 
   if (!home) return <Onboarding onSignedIn={signedIn} />;
 
+  if (secureAddress !== null && !configure) {
+    return <Onboarding initialAddress={secureAddress} onCancel={() => setSecureAddress(null)} onSignedIn={(account, tokens) => signedInAgain(home, account, tokens)} />;
+  }
+
   if (configure) {
     return <ConfigureFlow home={home} request={configure} canPin={support.pinning} onSave={save} onCancel={() => void homeWidgets.finishConfigure(configure.widgetId)} />;
   }
@@ -184,6 +224,7 @@ export function App() {
           home={home}
           placed={placed}
           engine={support.engine}
+          notice={secureLater ? null : <HttpsOffer home={home} onSignIn={setSecureAddress} onLater={() => setSecureLater(true)} />}
           onEdit={openPlaced}
           onAdd={(config) => setScreen({ kind: 'edit', draft: { mode: 'new', config, theme: DEFAULT_THEME } })}
           onSettings={() => setScreen({ kind: 'settings' })}

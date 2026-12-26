@@ -34,6 +34,7 @@ and their looks from the [Mosaic Home design system](https://github.com/mosaic-h
 | Editor | Pick entities (with their areas), a name and the type's options; colours from the design system's themes or matching the phone, an accent, corners and background opacity |
 | Placing | Add straight to the home screen where the launcher allows it, or from the launcher's widget list |
 | Updates | In the background every 15 minutes (or 30, 60, 180, or only when tapped); at once while the app is open; a burst after each tap; timers count down on the widget; optional "Live while the screen is on" (a foreground service with one WebSocket, off by default) |
+| Ask before acting | Optional, off by default: a tap that changes something first shows one question with Cancel, the same for every entity and widget |
 | Sign-in | Finds Home Assistant on your network, Home Assistant's own login page, or a long-lived access token |
 
 ## Repository

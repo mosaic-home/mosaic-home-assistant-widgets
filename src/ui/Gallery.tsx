@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, type ReactNode } from 'react';
 import { Alert, IconButton, PageHeader } from '@mosaic-home/design-system/react';
 import { WIDGET_TYPES, newConfig, starterConfig, widgetType, type WidgetConfig, type WidgetType } from '@mosaic-home/ha-widgets';
 import type { PlacedWidget, WidgetTheme } from '@mosaic-home/capacitor-ha-widgets';
@@ -32,6 +32,7 @@ export function Gallery({
   home,
   placed,
   engine,
+  notice,
   onEdit,
   onAdd,
   onSettings,
@@ -40,6 +41,8 @@ export function Gallery({
   placed: PlacedWidget[];
   /** False when the phone can't run widgets (no up-to-date system WebView). */
   engine: boolean;
+  /** Shown above everything else on the page. */
+  notice?: ReactNode;
   onEdit: (widget: PlacedWidget) => void;
   onAdd: (config: WidgetConfig) => void;
   onSettings: () => void;
@@ -58,6 +61,8 @@ export function Gallery({
         subtitle={haConfig?.location_name ?? home.account.instanceName}
         actions={<IconButton icon="settings" label="Settings" onClick={onSettings} />}
       />
+
+      {notice}
 
       {!engine ? (
         <Alert tone="warning" title="Widgets can't run on this phone yet">

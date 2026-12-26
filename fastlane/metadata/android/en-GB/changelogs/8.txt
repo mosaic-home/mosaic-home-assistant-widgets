@@ -1,0 +1,3 @@
+Template widgets with emoji work again.
+• A Template widget's text keeps its emoji and other symbols
+• When Home Assistant itself fails, the widget says "Home Assistant error" with its message; tap to try again

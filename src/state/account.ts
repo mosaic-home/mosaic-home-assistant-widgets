@@ -15,6 +15,7 @@ import {
   type Tokens,
   type UrlKind,
 } from '@mosaic-home/ha-client';
+import { encryptedUrls } from './https.ts';
 import { capacitorHttp, forgetTokens, nativeLogin } from '@mosaic-home/capacitor-home-assistant';
 import { OAUTH_CLIENT } from '../config.ts';
 
@@ -27,6 +28,8 @@ export interface Account {
   instanceName: string;
   urls: InstanceUrls;
   tokenKind: Tokens['kind'];
+  /** Signed in over https: unencrypted addresses outside the home are never kept for this account. */
+  secureOnly?: boolean;
 }
 
 const ACCOUNT_KEY = 'mosaic.widgets.account';
@@ -102,12 +105,15 @@ export async function identify(baseUrl: string, tokens: Tokens): Promise<Account
   try {
     await connection.whenReady(15_000);
     const [config, user] = await Promise.all([getConfig(connection), getCurrentUser(connection)]);
+    const secureOnly = baseUrl.startsWith('https:');
+    const urls = { setup: baseUrl, internal: config.internal_url, external: config.external_url };
     return {
       id: user.id,
       userName: user.name,
       instanceName: config.location_name,
-      urls: { setup: baseUrl, internal: config.internal_url, external: config.external_url },
+      urls: secureOnly ? encryptedUrls(urls) : urls,
       tokenKind: tokens.kind,
+      secureOnly,
     };
   } catch (error) {
     if (connection.state.status === 'auth-failed') throw new HaError('auth', 'Home Assistant did not accept that login');

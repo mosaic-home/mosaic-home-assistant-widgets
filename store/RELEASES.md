@@ -5,6 +5,43 @@ One `## <version> (<versionCode>)` section per store release, newest first. The 
 <version> --dir store` prints them; `publish.ts listing-check --dir store` counts them. The same text goes to
 fastlane/metadata/android/en-GB/changelogs/<versionCode>.txt for F-Droid.
 
+## 0.7.0 (10)
+
+- **Track:** production
+- **Date:** not released
+
+```
+<en-GB>
+Safer connections away from home.
+• If your saved address is unencrypted, the app offers to sign in again with https. Your widgets stay
+• The chosen preview size is readable again
+</en-GB>
+```
+
+## 0.6.0 (9)
+
+- **Track:** production
+- **Date:** not released
+
+```
+<en-GB>
+New in Settings: Ask before acting. Widgets confirm before they change anything.
+</en-GB>
+```
+
+## 0.5.0 (8)
+
+- **Track:** production
+- **Date:** not released
+
+```
+<en-GB>
+Template widgets with emoji work again.
+• A Template widget's text keeps its emoji and other symbols
+• When Home Assistant itself fails, the widget says "Home Assistant error" with its message; tap to try again
+</en-GB>
+```
+
 ## 0.4.0 (7)
 
 - **Track:** production

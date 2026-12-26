@@ -5,9 +5,19 @@ import { discoverServers, isNative, type DiscoveredServer } from '@mosaic-home/c
 import { checkServer, identify, loginWithBrowser, loginWithToken, type Account } from '../state/account.ts';
 
 /** Finding Home Assistant and signing in: found on the network, or by address; a token as a fallback. */
-export function Onboarding({ onSignedIn }: { onSignedIn: (account: Account, tokens: Tokens) => void }) {
+export function Onboarding({
+  onSignedIn,
+  initialAddress = '',
+  onCancel,
+}: {
+  onSignedIn: (account: Account, tokens: Tokens) => void | Promise<void>;
+  /** Filled into the address field, still editable. */
+  initialAddress?: string;
+  /** Given when someone already signed in may go back. */
+  onCancel?: () => void;
+}) {
   const [servers, setServers] = useState<DiscoveredServer[]>([]);
-  const [address, setAddress] = useState('');
+  const [address, setAddress] = useState(initialAddress);
   const [token, setToken] = useState('');
   const [useToken, setUseToken] = useState(!isNative);
   const [busy, setBusy] = useState<string | null>(null);
@@ -33,7 +43,7 @@ export function Onboarding({ onSignedIn }: { onSignedIn: (account: Account, toke
       const baseUrl = await checkServer(input);
       const tokens = useToken ? loginWithToken(token) : await loginWithBrowser(baseUrl);
       const account = await identify(baseUrl, tokens);
-      onSignedIn(account, tokens);
+      await onSignedIn(account, tokens);
     } catch (e) {
       if (e instanceof HaError && e.kind === 'cancelled') setError(null);
       else setError(e instanceof Error ? e.message : 'Could not sign in');
@@ -104,6 +114,11 @@ export function Onboarding({ onSignedIn }: { onSignedIn: (account: Account, toke
         {isNative ? (
           <Button variant="text" fullWidth onClick={() => setUseToken((v) => !v)}>
             {useToken ? 'Sign in with your Home Assistant login instead' : 'Use a long-lived access token instead'}
+          </Button>
+        ) : null}
+        {onCancel ? (
+          <Button variant="text" fullWidth disabled={busy !== null} onClick={onCancel}>
+            Cancel
           </Button>
         ) : null}
       </section>

@@ -39,7 +39,7 @@ preview them and place them.
   (the kit's foreground service, off by default; turning it on asks for the notification permission on Android
   13+; its notification opens this page; Play declaration in `docs/play-foreground-service.md`), the background
   update interval
-  (15 minutes to 3 hours, or only on tap), "Update all widgets now", links, and sign-out.
+  (15 minutes to 3 hours, or only on tap), "Ask before acting" (off by default, previews follow it too), "Update all widgets now", links, and sign-out.
 
 ## Live states
 
